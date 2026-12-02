@@ -80,6 +80,24 @@ def test_cp18_repetir_la_misma_entrada_no_cambia_el_resultado():
     assert solicitud.estado == "Rechazada"
     assert solicitud.motivoRechazo == "Coincidencia en lista restrictiva"
 
+class Consultor:
+    def __init__(self, respuesta=None, falla=False):
+        self.respuesta = respuesta
+        self.falla = falla
+
+    def consultar(self, documento):
+        if self.falla:
+            raise TiempoAgotado()
+        return self.respuesta
+
+
+def va(documento="1088000001", estado="Borrador", consultor=None):
+    if consultor is None:
+        consultor = Consultor([])
+    solicitud = Solicitud(numero=301, documento=documento, estado=estado)
+    solicitud.consultarListas(consultor, ahora=datetime(2027, 3, 10, 9, 30))
+    return solicitud
+
 def test_c1_cp10_sin_coincidencia():    assert va().estado == "En evaluación"
 def test_c2_cp15_sin_documento():
     with pytest.raises(ValueError): va(documento="")
