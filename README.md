@@ -6,6 +6,8 @@ Implementación y suite de pruebas automatizadas bajo enfoque **TDD (Test-Driven
 * Manuel Alejandro Bolaños
 * Miguel Gallego Soto
 * Andrea Orrego
+
+## Profesor
 * Alejandro Ospina Mejía
 
 ## Estructura del repositorio
